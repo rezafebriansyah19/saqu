@@ -1,4 +1,4 @@
-import { Menu, MessageCircle, X } from 'lucide-react';
+import { Heart, Menu, MessageCircle, X } from 'lucide-react';
 import Container from '@/components/common/Container';
 import {
   TransitionLink as Link,
@@ -75,7 +75,20 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden items-center gap-2.5 md:flex">
+          <a
+            href="https://klikdonasi.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-xs font-semibold tracking-wide transition-all ${
+              isSolid
+                ? 'border border-[#D0B566] bg-[#D0B566] text-[#1D3B1F] shadow-md shadow-[#D0B566]/25 hover:bg-[#DEC57B]'
+                : 'border border-white/50 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25'
+            }`}
+          >
+            <Heart size={14} />
+            Donasi
+          </a>
           <a
             href={getWhatsAppUrl()}
             target="_blank"
@@ -124,16 +137,28 @@ export default function Navbar() {
                 {item.label}
               </NavLink>
             ))}
-            <a
-              href={getWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={closeMobileMenu}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#37853F] to-[#4FC359] px-4 py-2.5 text-sm font-semibold text-white shadow-sm"
-            >
-              <MessageCircle size={15} />
-              Chat Admin
-            </a>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <a
+                href="https://klikdonasi.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeMobileMenu}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#D0B566] bg-[#D0B566] px-4 py-2.5 text-sm font-semibold text-[#1D3B1F] shadow-sm transition-colors hover:bg-[#DEC57B]"
+              >
+                <Heart size={15} />
+                Donasi
+              </a>
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeMobileMenu}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#37853F] to-[#4FC359] px-4 py-2.5 text-sm font-semibold text-white shadow-sm"
+              >
+                <MessageCircle size={15} />
+                Chat Admin
+              </a>
+            </div>
           </Container>
         </div>
       )}
