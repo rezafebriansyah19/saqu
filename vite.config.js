@@ -106,7 +106,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
 
   return {
-    base: '/saqu/',
+    base: '/',
     plugins: [
       react(),
       tailwindcss(),

@@ -50,13 +50,18 @@ npm run preview
 Push ke branch `main` akan menjalankan workflow GitHub Actions dan menerbitkan
 folder `dist` ke GitHub Pages. Workflow juga menyiapkan fallback `404.html`
 agar route React Router dapat dibuka langsung. Atur **Settings > Pages > Build
-and deployment > Source** ke **GitHub Actions**.
+and deployment > Source** ke **GitHub Actions**, lalu set custom domain ke
+`saqu.or.id`. File `public/CNAME` akan disalin ke `dist/CNAME` saat build.
+
+Untuk apex domain, DNS perlu mengarah ke GitHub Pages melalui A records
+`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, dan
+`185.199.111.153`. Tunggu hingga DNS dan sertifikat HTTPS selesai aktif.
 
 Jika fitur Gemini atau metadata YouTube diperlukan, deploy endpoint serverless
 di folder `api/` secara terpisah. Atur repository variable `VITE_API_BASE_URL`
 ke URL dasar endpoint tersebut (contoh: `https://<domain-api>/api`) dan set
 environment variable backend `CORS_ALLOWED_ORIGIN` ke
-`https://rezafebriansyah19.github.io`. Untuk fitur konten/admin berbasis
+`https://saqu.or.id`. Untuk fitur konten/admin berbasis
 Supabase, atur repository variables `VITE_SUPABASE_URL` dan
 `VITE_SUPABASE_ANON_KEY`; gunakan anon key dengan kebijakan RLS yang sesuai.
 Jangan masukkan `GEMINI_API_KEY` ke variable `VITE_*` atau ke build frontend;
