@@ -1,3 +1,5 @@
+import { handleApiCors } from './cors.js';
+
 const TEMPLATE_BANK = {
   badge: [
     'Lembaga Pendidikan Al-Qur’an & Kesetaraan',
@@ -449,6 +451,8 @@ export async function generateFormContent(payload, envApiKey = '') {
 }
 
 export default async function handler(req, res) {
+  if (handleApiCors(req, res)) return;
+
   if (req.method === 'GET') {
     const runLiveTest = req.query?.test === '1';
     const status = await getGeminiConnectionStatus({ runLiveTest });

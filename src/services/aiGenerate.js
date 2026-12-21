@@ -1,3 +1,5 @@
+import { getApiUrl } from '@/services/api';
+
 const USAGE_STORAGE_KEY = 'saqu_gemini_usage_v1';
 export const GEMINI_QUOTA_EVENT = 'saqu:gemini-quota-exhausted';
 export const GEMINI_USAGE_EVENT = 'saqu:gemini-usage-updated';
@@ -72,7 +74,7 @@ export async function requestAutoGenerate({
   currentValue = '',
   context = '',
 }) {
-  const res = await fetch('/api/ai-generate', {
+  const res = await fetch(getApiUrl('ai-generate'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -129,7 +131,7 @@ export async function requestAutoGenerate({
 export async function checkGeminiStatus(runLiveTest = false) {
   try {
     const res = await fetch(
-      runLiveTest ? '/api/ai-generate?test=1' : '/api/ai-generate'
+      getApiUrl(runLiveTest ? 'ai-generate?test=1' : 'ai-generate')
     );
     if (!res.ok) {
       return {

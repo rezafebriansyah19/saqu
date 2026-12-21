@@ -1,3 +1,5 @@
+import { handleApiCors } from './cors.js';
+
 function formatDuration(totalSeconds) {
   const sec = Number(totalSeconds);
   if (!Number.isFinite(sec) || sec <= 0) return '';
@@ -138,6 +140,8 @@ export async function fetchYouTubeMetadata(rawInput) {
 }
 
 export default async function handler(req, res) {
+  if (handleApiCors(req, res)) return;
+
   const input = req.query?.url || req.query?.id || '';
   if (!input) {
     return res.status(400).json({ error: 'Parameter url atau id wajib diisi.' });

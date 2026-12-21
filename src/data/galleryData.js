@@ -4,6 +4,7 @@ import galleryPkbm from '@/assets/images/gallery-pkbm.jpg';
 import galleryGarden from '@/assets/images/gallery-garden.jpg';
 import pavilionBg from '@/assets/images/pavilion-bg.jpg';
 import showcaseBg from '@/assets/images/showcase-bg.jpg';
+import { getApiUrl } from '@/services/api';
 
 export const GALLERY_CATEGORIES = [
   'Semua',
@@ -163,7 +164,7 @@ export async function fetchYouTubeMetaClient(url = '') {
 
   try {
     const response = await fetch(
-      `/api/youtube-meta?id=${encodeURIComponent(id)}`
+      getApiUrl(`youtube-meta?id=${encodeURIComponent(id)}`)
     );
     if (!response.ok) return null;
     const data = await response.json();
